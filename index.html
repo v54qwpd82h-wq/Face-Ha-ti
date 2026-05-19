@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G-CASH HUB — Pi Gwo Platfòm Sosyal & Money Making</title>
+    <!-- Tailwind CSS pou bèl design futuriste rapid -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome pou ikon pwofesyonèl -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+        }
+        .active-tab {
+            color: #3b82f6;
+            border-left: 4px solid #3b82f6;
+            background-color: #111827;
+        }
+        .feed-card {
+            background-color: #0b0f19;
+            border: 1px solid #1e293b;
+        }
+        .glass-panel {
+            background: rgba(11, 15, 25, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(30, 41, 59, 0.5);
+        }
+    </style>
+</head>
+<body class="h-screen flex flex-col overflow-hidden">
+
+    <!-- TOP HEADER -->
+    <header class="w-full h-16 border-b border-gray-800 glass-panel px-4 md:px-8 flex justify-between items-center z-50">
+        <div class="flex items-center gap-3">
+            <h1 class="text-2xl font-black tracking-wider text-blue-500">G-CASH <span class="text-white">HUB</span></h1>
+            <span class="hidden md:inline-block text-xs text-gray-500 border-l border-gray-700 pl-3 italic">Touche kòb, fè zanmi, grandi ansanm.</span>
+        </div>
+        
+        <!-- Enfòmasyon rapid sou bous lan -->
+        <div class="flex items-center gap-4">
+            <div class="bg-gray-900 border border-blue-900/50 px-3 py-1.5 rounded-xl flex items-center gap-2">
+                <i class="fa-solid fa-wallet text-blue-400"></i>
+                <span id="top-balance" class="text-sm font-bold text-green-400">2,500.00 HTG</span>
+            </div>
+            <div class="bg-gray-900 border border-yellow-600/30 px-3 py-1.5 rounded-xl flex items-center gap-2">
+                <i class="fa-solid fa-crown text-yellow-500"></i>
+                <span class="text-xs font-bold text-yellow-500 hidden sm:inline">VIP MEMBER</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN BODY CONTENANT THREE COLUMNS -->
+    <div class="flex-1 flex overflow-hidden w-full max-w-7xl mx-auto">
+        
+        <!-- SIDEBAR GÒCH: Navigation Menu (Facebook/TikTok Style) -->
+        <aside class="hidden md:flex flex-col w-64 border-r border-gray-800 p-4 justify-between bg-black">
+            <div class="space-y-2">
+                <button onclick="switchPage('accueil')" id="menu-accueil" class="w-full flex items-center gap-4 px-4 py-3 rounded-xl font-bold text-sm transition active-tab">
+                    <i class="fa-solid fa-house text-lg"></i> Accueil
+                </button>
+                <button onclick="switchPage('live')" id="menu-live" class="w-full flex items-center gap-4 px-4 py-3 rounded-xl font-bold text-sm text-gray-400 hover:bg-gray-900 transition">
+                    <i class="fa-solid fa-video text-lg text-red-500"></i> Live Stream
+                </button>
+                <button onclick="switchPage('marketplace')" id="menu-marketplace" class="w-full flex items-center gap-4 px-4 py-3 rounded-xl font-bold text-sm text-gray-400 hover:bg-gray-900 transition">
+                    <i class="fa-solid fa-shop text-lg"></i> Marketplace
+                </button>
+                <button onclick="switchPage('wallet')" id="menu-wallet" class="w-full flex items-center gap-4 px-4 py-3 rounded-xl font-bold text-sm text-gray-400 hover:bg-gray-900 transition">
+                    <i class="fa-solid fa-wallet text-lg"></i> Wallet & Retrait
+                </button>
+                <button onclick="switchPage('messages')" id="menu-messages" class="w-full flex items-center gap-4 px-4 py-3 rounded-xl font-bold text-sm text-gray-400 hover:bg-gray-900 transition relative">
+                    <i class="fa-solid fa-message text-lg"></i> Messages
+                    <span class="absolute right-4 bg-blue-600 text-[10px] text-white px-1.5 py-0.5 rounded-full">3</span>
+                </button>
+                <button onclick="switchPage('profil')" id="menu-profil" class="w-full flex items-center gap-4 px-4 py-3 rounded-xl font-bold text-sm text-gray-400 hover:bg-gray-900 transition">
+                    <i class="fa-solid fa-user text-lg"></i> Profil VIP
+                </button>
+            </div>
+            
+            <!-- AI Assistant Bannière nan Sidebar gòch -->
+            <div class="bg-gradient-to-br from-blue-950 to-black border border-blue-800/40 p-4 rounded-xl text-center space-y-2">
+                <i class="fa-solid fa-robot text-blue-400 text-xl"></i>
+                <h4 class="text-xs font-bold uppercase tracking-wider text-blue-300">G-CASH AI ASSISTANT</h4>
+                <p class="text-[11px] text-gray-400">Ede w ekri posts viral ak piblisite pou w fè plis kòb.</p>
+                <button class="w-full bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold py-1.5 rounded-lg transition">Lanse AI</button>
+            </div>
+        </aside>
+
+        <!-- COLUMN MITAN: Dinamik Content (Feed, Live, Mache elatriye) -->
+        <main class="flex-1 overflow-y-auto p-4 md:p-6 space-y-6 pb-24 md:pb-6">
+            
+            <!-- 1. PAJ ACCUEIL (FIL D'ACTUALITÉ) -->
+            <section id="page-accueil" class="space-y-6">
+                <!-- Kreye yon Post (Facebook Style) -->
+                <div class="feed-card rounded-xl p-4 space-y-3">
+                    <div class="flex gap-3">
+                        <div class="w-10 h-10 bg-blue-900 rounded-full flex items-center justify-center font-bold text-white">G</div>
+                        <input type="text" placeholder="Kisa w ap pote pou kominote a jodi a pou w fè kòb?..." class="w-full bg-black border border-gray-800 rounded-xl px-4 text-sm focus:outline-none focus:border-blue-500">
+                    </div>
+                    <div class="flex justify-between items-center pt-2 border-t border-gray-800/60 text-xs text-gray-400">
+                        <button class="flex items-center gap-2 hover:text-white transition"><i class="fa-solid fa-image text-green-500"></i> Foto/Video</button>
+                        <button class="flex items-center gap-2 hover:text-white transition"><i class="fa-solid fa-bolt text-yellow-500"></i> Reels rapid</button>
+                        <button onclick="publishPost()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-4 py-1.5 rounded-lg transition">Voyel ale</button>
+                    </div>
+                </div>
+
+                <!-- Feed Post 1 (TikTok/Facebook Style vètikal) -->
+                <div class="feed-card rounded-xl p-4 space-y-4">
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center font-bold border border-blue-500">JD</div>
+                            <div>
+                                <h4 class="text-sm font-bold flex items-center gap-1">Jean Donald <i class="fa-solid fa-circle-check text-blue-500 text-xs"></i></h4>
+                                <span class="text-[11px] text-gray-500">Sa gen 10 minit — Viral Post</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-green-400 font-mono font-bold">+150 HTG te touche</span>
+                    </div>
+                    <p class="text-sm text-gray-300">Mwen fèk kòmanse sou G-CASH HUB e mwen deja fè premye 150 HTG mwen gras ak post sa a! Pwojè sa a pwal chanje koze nan peyi a. Envite zanmi nou!</p>
+                    <div class="w-full h-64 bg-slate-900 rounded-xl flex items-center justify-center border border-gray-800 overflow-hidden relative">
+                        <!-- Similasyon videyo/foto zòn nan -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-4">
+                            <p class="text-xs text-white/80 font-bold">G-CASH HUB — Live the futur</p>
+                        </div>
+                        <i class="fa-solid fa-play text-4xl text-blue-500 opacity-70"></i>
+                    </div>
+                    <div class="flex justify-between items-center pt-2 text-gray-400 text-xs">
+                        <button onclick="likePost(this)" class="flex items-center gap-2 hover:text-blue-500 transition"><i class="fa-regular fa-thumbs-up"></i> <span class="like-count">42</span> Likes</button>
+                        <button class="flex items-center gap-2 hover:text-white transition"><i class="fa-regular fa-comment"></i> 12 Kòmantè</button>
+                        <button class="flex items-center gap-2 hover:text-white transition"><i class="fa-solid fa-share-nodes"></i> Pataje</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. PAJ LIVE STREAM -->
+            <section id="page-live" class="hidden space-y-4">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-xl font-bold">Live Stream an tan reyèl</h3>
+                    <button class="bg-red-600 hover:bg-red-700 text-white font-bold text-xs px-4 py-2 rounded-lg transition flex items-center gap-2"><i class="fa-solid fa-circle-dot"></i> Lanse Live Pa w</button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="feed-card rounded-xl h-56 relative overflow-hidden group border border-red-500/30">
+                        <div class="absolute top-3 left-3 bg-red-600 text-white font-black text-[10px] px-2 py-0.5 rounded-md flex items-center gap-1"><i class="fa-solid fa-eye"></i> 1.2K MOUN</div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent p-4 flex flex-col justify-end">
+                            <span class="text-sm font-bold">Kreyòl Mix Battle</span>
+                            <span class="text-xs text-gray-400">Klike pou w wè debat la epi vote</span>
+                        </div>
+                    </div>
+                    <div class="feed-card rounded-xl h-56 relative overflow-hidden group">
+                        <div class="absolute top-3 left-3 bg-gray-800 text-white font-black text-[10px] px-2 py-0.5 rounded-md flex items-center gap-1"><i class="fa-solid fa-eye"></i> 450 MOUN</div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent p-4 flex flex-col justify-end">
+                            <span class="text-sm font-bold">Sèvis Kripto ak Biznis</span>
+                            <span class="text-xs text-gray-400">Edikasyon sou Binance ak MonCash</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. PAJ MARKETPLACE -->
+            <section id="page-marketplace" class="hidden space-y-4">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-xl font-bold">Mache Digital & Fizik</h3>
+                    <button class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs px-4 py-2 rounded-lg transition"><i class="fa-solid fa-plus"></i> Vann yon Pwodwi</button>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="feed-card rounded-xl p-3 space-y-2">
+                        <div class="w-full h-32 bg-gray-900 rounded-lg flex items-center justify-center"><i class="fa-solid fa-palette text-2xl text-blue-400"></i></div>
+                        <h4 class="text-sm font-bold truncate">Flyer & Logo Pwofesyonèl</h4>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-green-400 font-bold">750.00 HTG</span>
+                            <button class="bg-blue-600 p-1.5 rounded-md text-xs"><i class="fa-solid fa-comment-sms"></i> Chat</button>
+                        </div>
+                    </div>
+                    <div class="feed-card rounded-xl p-3 space-y-2">
+                        <div class="w-full h-32 bg-gray-900 rounded-lg flex items-center justify-center"><i class="fa-solid fa-mobile-screen text-2xl text-blue-400"></i></div>
+                        <h4 class="text-sm font-bold truncate">iPhone 13 Pro Max</h4>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-green-400 font-bold">65,000.00 HTG</span>
+                            <button class="bg-blue-600 p-1.5 rounded-md text-xs"><i class="fa-solid fa-comment-sms"></i> Chat</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. PAJ WALLET & RETRAIT -->
+            <section id="page-wallet" class="hidden space-y-6">
+                <div class="bg-gradient-to-r from-blue-900 to-indigo-950 p-6 rounded-2xl border border-blue-500/30 space-y-4">
+                    <p class="text-xs uppercase tracking-widest text-blue-200">Balans Ou Total</p>
+                    <h2 class="text-3xl font-black">2,500.00 HTG</h2>
+                    <div class="flex justify-between pt-4 border-t border-white/10 text-sm">
+                        <span>Pyès Coins: <strong class="text-yellow-400">750 Coins</strong></span>
+                        <span>Referral Bonus: <strong class="text-green-400">500.00 HTG</strong></span>
+                    </div>
+                </div>
+                <div class="space-y-3">
+                    <h4 class="text-sm font-bold uppercase text-gray-400">Mwayen Retrè Disponib (Min: 500 HTG)</h4>
+                    <button onclick="requestWithdrawal('MonCash')" class="w-full bg-gray-900 border border-gray-800 p-4 rounded-xl flex justify-between items-center hover:border-red-500 transition">
+                        <span class="text-sm font-bold">Retire sou MonCash</span>
+                        <i class="fa-solid fa-chevron-right text-gray-600"></i>
+                    </button>
+                    <button onclick="requestWithdrawal('NatCash')" class="w-full bg-gray-900 border border-gray-800 p-4 rounded-xl flex justify-between items-center hover:border-red-500 transition">
+                        <span class="text-sm font-bold">Retire sou NatCash</span>
+                        <i class="fa-solid fa-chevron-right text-gray-600"></i>
+                    </button>
+                    <button onclick="requestWithdrawal('Crypto USDT')" class="w-full bg-gray-900 border border-gray-800 p-4 rounded-xl flex justify-between items-center hover:border-green-500 transition">
+                        <span class="text-sm font-bold">Retire sou Crypto (USDT TRC20)</span>
+                        <i class="fa-solid fa-chevron-right text-gray-600"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- PAJ SOU ANNDAN YO KI GEN KLAS HIDDEN OSWA PRAL DEVLOPE -->
+            <section id="page-messages" class="hidden text-center py-12 text-gray-500"><i class="fa-solid fa-message text-4xl mb-2"></i><p>Mesaj yo ap chaje...</p></section>
+            <section id="page-profil" class="hidden text-center py-12 text-gray-500"><i class="fa-solid fa-user text-4xl mb-2"></i><p>Pwofil Manm VIP a ap prepare...</p></section>
+
+        </main>
+
+        <!-- SIDEBAR DWA: Sistèm Paraj & Sipò VIP (Facebook Widget Style) -->
+        <aside class="hidden lg:flex flex-col w-80 border-l border-gray-800 p-4 space-y-6 bg-black">
+            <!-- Referral Box -->
+            <div class="bg-gray-900 border border-gray-800 rounded-xl p-4 space-y-3">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-blue-400">Sistèm Paraj (Viral)</h4>
+                <p class="text-xs text-gray-400">Gagne pousantaj sou chak moun ou envite ki fè aktivite.</p>
+                <div class="flex gap-1">
+                    <input type="text" id="share-link" readonly value="https://gcash-hub.vercel.app/join?ref=vip77" class="w-full bg-black border border-gray-800 text-[11px] p-2 rounded-lg focus:outline-none text-gray-300">
+                    <button onclick="copyReferralLink()" class="bg-blue-600 px-3 rounded-lg text-xs"><i class="fa-regular fa-copy"></i></button>
+                </div>
+            </div>
+
+            <!-- Mini Jeux / Challenges widget -->
+            <div class="bg-gray-900 border border-gray-800 rounded-xl p-4 space-y-3">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-yellow-500">Mini Jwèt & Challenges</h4>
+                <div class="space-y-2 text-xs">
+                    <div class="flex justify-between items-center p-2 bg-black rounded-lg">
+                        <span>Daily Quiz Challenge</span>
+                        <span class="text-yellow-400 font-bold">100 Coins</span>
+                    </div>
+                    <div class="flex justify-between items-center p-2 bg-black rounded-lg">
+                        <span>Spin Wheel Luck</span>
+                        <span class="text-yellow-400 font-bold">Jackpot</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- MOBILE NAVIGATION MENU (Pou moun k ap gade sou telefòn tankou yon App) -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-gray-950 border-t border-gray-800 flex justify-around items-center z-50 px-2">
+        <button onclick="switchPage('accueil')" class="flex flex-col items-center gap-1 text-blue-500"><i class="fa-solid fa-house text-lg"></i><span class="text-[10px]">Accueil</span></button>
+        <button onclick="switchPage('live')" class="flex flex-col items-center gap-1 text-gray-400"><i class="fa-solid fa-video text-lg text-red-500"></i><span class="text-[10px]">Live</span></button>
+        <button onclick="switchPage('marketplace')" class="flex flex-col items-center gap-1 text-gray-400"><i class="fa-solid fa-shop text-lg"></i><span class="text-[10px]">Mache</span></button>
+        <button onclick="switchPage('wallet')" class="flex flex-col items-center gap-1 text-gray-400"><i class="fa-solid fa-wallet text-lg"></i><span class="text-[10px]">Wallet</span></button>
+    </nav>
+
+    <!-- SCRIPT JAVASCRIPT DINAMIK -->
+    <script>
+        // Fonksyon pou navige nan paj yo san chaje paj la (SPA)
+        function switchPage(pageId) {
+            // Lis tout seksyon yo
+            const sections = ['accueil', 'live', 'marketplace', 'wallet', 'messages', 'profil'];
+            
+            sections.forEach(id => {
+                const element = document.getElementById('page-' + id);
+                const menuBtn = document.getElementById('menu-' + id);
+                
+                if (id === pageId) {
+                    if(element) element.classList.remove('hidden');
+                    if(menuBtn) {
+                        menuBtn.classList.add('active-tab');
+                        menuBtn.classList.remove('text-gray-400');
+                    }
+                } else {
+                    if(element) element.classList.add('hidden');
+                    if(menuBtn) {
+                        menuBtn.classList.remove('active-tab');
+                        menuBtn.classList.add('text-gray-400');
+                    }
+                }
+            });
+        }
+
+        // Fonksyon pou simulation Like
+        function likePost(button) {
+            const countSpan = button.querySelector('.like-count');
+            let currentLikes = parseInt(countSpan.innerText);
+            countSpan.innerText = currentLikes + 1;
+            button.classList.add('text-blue-500');
+        }
+
+        // Kopi lyen paraj
+        function copyReferralLink() {
+            const linkInput = document.getElementById('share-link');
+            linkInput.select();
+            navigator.clipboard.writeText(linkInput.value);
+            alert('Lyen paraj pwofesyonèl ou kopye ak siksè!');
+        }
+
+        // Alèt sekirite pou retrè
+        function requestWithdrawal(method) {
+            alert('G-CASH Sekirite: Koneksyon ak ' + method + ' ap valide. Sistèm nan ap verifye balans ou.');
+        }
+
+        function publishPost() {
+            alert('Post ou voye ale avèk siksè sou rezo a!');
+        }
+    </script>
+</body>
+</html>
